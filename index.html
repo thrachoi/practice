@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나만의 아지트</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap');
+
+    :root {
+      --bg: #08162f;
+      --bg-deep: #061125;
+      --bg-paper: rgba(255, 255, 255, 0.96);
+      --paper-strong: #ffffff;
+      --ink: #0f1f3e;
+      --muted: #5f6f91;
+      --line: rgba(15, 31, 62, 0.12);
+      --accent: #173b7a;
+      --accent-soft: #edf3ff;
+      --accent-deep: #0c2450;
+      --navy-wash: #dfeaff;
+      --sky-line: #b8c9ed;
+      --rose: #5d7ebd;
+      --shadow: 0 20px 50px rgba(4, 17, 41, 0.18);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-display: "Nanum Gothic", "Malgun Gothic", sans-serif;
+      --font-body: "Nanum Gothic", "Malgun Gothic", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at top left, rgba(70, 119, 208, 0.26), transparent 26%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12), transparent 24%),
+        linear-gradient(180deg, #0b1b39 0%, #08162f 42%, #061125 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .shell {
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(236, 243, 255, 0.92));
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero::after,
+    .hero::before {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(0.5px);
+    }
+
+    .hero::before {
+      width: 220px;
+      height: 220px;
+      right: -60px;
+      top: -70px;
+      background: rgba(23, 59, 122, 0.12);
+    }
+
+    .hero::after {
+      width: 160px;
+      height: 160px;
+      left: -40px;
+      bottom: -50px;
+      background: rgba(93, 126, 189, 0.16);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-chip,
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(237, 243, 255, 0.9);
+      border: 1px solid rgba(23, 59, 122, 0.12);
+      color: var(--accent-deep);
+      font-size: 0.95rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+      gap: 24px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 4vw, 4.1rem);
+      line-height: 1.02;
+      margin-bottom: 16px;
+    }
+
+    .hero-copy p,
+    .section-intro,
+    .soft-copy,
+    .empty-state,
+    .field-note,
+    .travel-meta,
+    .source-note,
+    .calendar-note {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn,
+    button,
+    .ghost-link {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      font: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      box-shadow: 0 10px 18px rgba(23, 59, 122, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      border: 1px solid rgba(23, 59, 122, 0.12);
+      padding: 12px 18px;
+    }
+
+    .btn:hover,
+    button:hover,
+    .ghost-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .quick-nav {
+      background: rgba(245, 249, 255, 0.84);
+      border: 1px solid rgba(23, 59, 122, 0.12);
+      border-radius: 26px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+      align-self: stretch;
+    }
+
+    .quick-nav h2 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .quick-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 31, 62, 0.08);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: var(--ink);
+    }
+
+    section {
+      margin-top: 24px;
+    }
+
+    .section-card {
+      background: var(--bg-paper);
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 0.9rem;
+      border: 1px solid rgba(23, 59, 122, 0.08);
+    }
+
+    .source-ribbon {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .source-box {
+      background: linear-gradient(180deg, #f9fbff 0%, #eef4ff 100%);
+      border: 1px solid var(--sky-line);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .source-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .source-links a {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid rgba(23, 59, 122, 0.12);
+      color: var(--accent-deep);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .anime-column {
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(241, 247, 255, 0.94));
+      border-radius: 24px;
+      border: 1px solid rgba(15, 31, 62, 0.08);
+      padding: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .anime-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .anime-header h3 {
+      font-size: 1.45rem;
+    }
+
+    .anime-count {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .news-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .news-card {
+      background: var(--paper-strong);
+      border-radius: 18px;
+      border: 1px solid rgba(15, 31, 62, 0.08);
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(15, 31, 62, 0.07);
+    }
+
+    .news-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .type-tag {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      background: rgba(23, 59, 122, 0.08);
+      color: var(--accent-deep);
+      border: 1px solid rgba(23, 59, 122, 0.12);
+    }
+
+    .news-date {
+      color: var(--muted);
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .news-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .news-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .news-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .mini-btn {
+      padding: 10px 14px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.92rem;
+    }
+
+    .ghost-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: rgba(237, 243, 255, 0.9);
+      color: var(--accent-deep);
+      border: 1px solid rgba(23, 59, 122, 0.1);
+    }
+
+    .source-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f4f7ff;
+      border: 1px solid rgba(23, 59, 122, 0.1);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .calendar-layout,
+    .travel-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 18px;
+    }
+
+    .calendar-panel,
+    .detail-panel,
+    .map-panel,
+    .travel-form {
+      background: rgba(250, 252, 255, 0.98);
+      border: 1px solid rgba(15, 31, 62, 0.08);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .calendar-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .month-title {
+      font-size: 1.4rem;
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .weekday {
+      text-align: center;
+      padding: 8px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .day-cell {
+      position: relative;
+      min-height: 86px;
+      border-radius: 18px;
+      border: 1px solid rgba(15, 31, 62, 0.08);
+      background: rgba(255,255,255,0.88);
+      padding: 10px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-cell.muted {
+      opacity: 0.4;
+    }
+
+    .day-cell.today {
+      border-color: rgba(23, 59, 122, 0.42);
+      box-shadow: inset 0 0 0 2px rgba(23, 59, 122, 0.16);
+    }
+
+    .day-cell.active {
+      background: rgba(237, 243, 255, 0.95);
+      border-color: rgba(23, 59, 122, 0.22);
+    }
+
+    .day-number {
+      font-weight: 700;
+    }
+
+    .dot-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    .schedule-list,
+    .travel-entry-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .map-embed-panel {
+      margin-top: 18px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 31, 62, 0.08);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .map-embed-panel iframe {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      display: block;
+    }
+
+    .place-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .place-button {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(23, 59, 122, 0.12);
+      color: var(--ink);
+    }
+
+    .place-button.active {
+      background: #edf3ff;
+      border-color: rgba(23, 59, 122, 0.24);
+    }
+
+    .place-name {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .schedule-card,
+    .entry-card {
+      border-radius: 18px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(15, 31, 62, 0.08);
+      padding: 14px;
+    }
+
+    .schedule-card h4,
+    .entry-card h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .meta-line {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .delete-btn {
+      margin-top: 10px;
+      background: rgba(23, 59, 122, 0.08);
+      color: var(--accent-deep);
+      padding: 9px 12px;
+    }
+
+    .google-link {
+      display: inline-flex;
+      margin-top: 10px;
+      color: var(--accent-deep);
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+
+    .map-panel svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 8px 14px rgba(54, 86, 64, 0.1));
+    }
+
+    .archipelago-map {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #d9e8ff 0%, #eef5ff 100%);
+      border: 1px solid rgba(23, 59, 122, 0.12);
+    }
+
+    .archipelago-map img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .city-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: #173b7a;
+      box-shadow: 0 0 0 7px rgba(23, 59, 122, 0.16);
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+      z-index: 2;
+    }
+
+    .city-pin::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 38px;
+      height: 38px;
+      transform: translate(-50%, -50%);
+    }
+
+    .city-pin:hover,
+    .city-pin:focus,
+    .city-pin.active {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: #0c2450;
+      box-shadow: 0 0 0 10px rgba(23, 59, 122, 0.18);
+      outline: none;
+    }
+
+    .city-label {
+      position: absolute;
+      transform: translate(-50%, calc(-100% - 12px));
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(23, 59, 122, 0.14);
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hover-card {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 14px);
+      transform: translateX(-50%);
+      width: 250px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(23, 59, 122, 0.16);
+      box-shadow: 0 18px 34px rgba(8, 22, 47, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 150ms ease, visibility 150ms ease;
+      z-index: 3;
+    }
+
+    .city-pin:hover .hover-card,
+    .city-pin:focus .hover-card,
+    .city-pin.active .hover-card {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hover-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+
+    .hover-card ul {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.86rem;
+    }
+
+    .map-silhouette {
+      fill: #f5f8ff;
+      stroke: rgba(23, 59, 122, 0.14);
+      stroke-width: 8;
+    }
+
+    .map-region {
+      fill: #dfeaff;
+      stroke: #7d98c8;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 180ms ease, transform 180ms ease;
+      transform-origin: center;
+    }
+
+    .map-region:hover,
+    .map-region:focus {
+      fill: #a8c0f2;
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .map-region.active {
+      fill: #173b7a;
+      stroke: #0c2450;
+    }
+
+    .map-label {
+      fill: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      pointer-events: none;
+      font-family: var(--font-body);
+    }
+
+    .map-help-card {
+      margin-top: 16px;
+      background: linear-gradient(180deg, #f7faff 0%, #edf4ff 100%);
+      border: 1px solid var(--sky-line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 31, 62, 0.12);
+      background: rgba(255,255,255,0.92);
+      padding: 12px 13px;
+      font: inherit;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+    }
+
+    .fade-up {
+      animation: fadeUp 540ms ease both;
+    }
+
+    .stagger-1 { animation-delay: 60ms; }
+    .stagger-2 { animation-delay: 120ms; }
+    .stagger-3 { animation-delay: 180ms; }
+    .stagger-4 { animation-delay: 240ms; }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .dashboard-grid,
+      .source-ribbon,
+      .calendar-layout,
+      .travel-layout,
+      .hero-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(100% - 20px, 100%);
+        padding-top: 14px;
+      }
+
+      .hero,
+      .section-card {
+        padding: 18px;
+        border-radius: 26px;
+      }
+
+      .form-grid,
+      .month-grid {
+        gap: 6px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-cell {
+        min-height: 74px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero fade-up">
+      <div class="hero-top">
+        <div class="brand-chip">My Hideout Archive</div>
+        <div class="date-chip" id="todayLabel">오늘의 아지트 정리 중...</div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-copy">
+          <h1>좋아하는 이야기와<br>여행 기록이 쌓이는 나만의 아지트</h1>
+          <p>
+            하이큐, 나의 히어로 아카데미아, 치이카와의 새 소식을 한눈에 정리하고,
+            마음에 드는 일정은 내 캘린더로 챙겨 두고, 일본에서 다녀온 지역의 맛집과 추억까지
+            지도 위에 차곡차곡 기록하는 작은 개인 공간이에요.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#dashboard">오늘의 애니메이션 소식 보기</a>
+            <a class="btn btn-secondary" href="#travel">일본 여행 기록 보러 가기</a>
+          </div>
+        </div>
+        <aside class="quick-nav">
+          <h2>빠른 이동</h2>
+          <div class="quick-links">
+            <a href="#dashboard"><span>애니메이션 대시보드</span><span>01</span></a>
+            <a href="#calendar"><span>나만의 일정 캘린더</span><span>02</span></a>
+            <a href="#travel"><span>일본 여행 일기 지도</span><span>03</span></a>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="section-card fade-up stagger-1">
+        <div class="section-head">
+          <div>
+            <h2>애니메이션 소식 대시보드</h2>
+            <p class="section-intro">
+              공식 웹페이지를 기본으로 두고, 같은 키워드를 SNS에서도 바로 확인할 수 있게 묶어둔 대시보드예요.
+            </p>
+          </div>
+          <div class="pill-row">
+            <span class="pill">신작 / 방영</span>
+            <span class="pill">굿즈 발매</span>
+            <span class="pill">콜라보 / 이벤트</span>
+          </div>
+        </div>
+        <div class="source-ribbon">
+          <article class="source-box">
+            <h3>하이큐 수집 루트</h3>
+            <p class="soft-copy">공식 포털과 굿즈 페이지를 기준으로 보고, X 검색으로 실시간 반응과 현장 사진을 추합할 수 있어요.</p>
+            <div class="source-links">
+              <a href="https://haikyu.jp/" target="_blank" rel="noreferrer">공식 포털</a>
+              <a href="https://x.com/search?q=%E3%83%8F%E3%82%A4%E3%82%AD%E3%83%A5%E3%83%BC%20%E3%82%B0%E3%83%83%E3%82%BA%20OR%20%E3%82%B3%E3%83%A9%E3%83%9C&src=typed_query&f=live" target="_blank" rel="noreferrer">X 실시간 검색</a>
+            </div>
+          </article>
+          <article class="source-box">
+            <h3>히로아카 수집 루트</h3>
+            <p class="soft-copy">공식 뉴스 외에도 X에서 팝업, 재판, 현장 판매 정보를 빠르게 잡을 수 있는 구조예요.</p>
+            <div class="source-links">
+              <a href="https://www.heroaca.com/" target="_blank" rel="noreferrer">공식 사이트</a>
+              <a href="https://x.com/search?q=%E5%83%95%E3%81%AE%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2%20%E3%82%B0%E3%83%83%E3%82%BA%20OR%20%E3%83%9D%E3%83%83%E3%83%97%E3%82%A2%E3%83%83%E3%83%97&src=typed_query&f=live" target="_blank" rel="noreferrer">X 실시간 검색</a>
+            </div>
+          </article>
+          <article class="source-box">
+            <h3>치이카와 수집 루트</h3>
+            <p class="soft-copy">행사 일정이 많아서 공식 인포와 함께 X 검색을 열어두면 팝업과 콜라보를 놓치지 않기 좋아요.</p>
+            <div class="source-links">
+              <a href="https://chiikawa-info.jp/" target="_blank" rel="noreferrer">공식 인포</a>
+              <a href="https://x.com/search?q=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA%20OR%20%E3%82%B3%E3%83%A9%E3%83%9C&src=typed_query&f=live" target="_blank" rel="noreferrer">X 실시간 검색</a>
+            </div>
+          </article>
+          <article class="source-box">
+            <h3>리락쿠마 수집 루트</h3>
+            <p class="soft-copy">산엑스 공식 공지와 리락쿠마 스토어 소식을 기본으로 보고, X 계정으로 굿즈와 매장 소식을 더 확인할 수 있어요.</p>
+            <div class="source-links">
+              <a href="https://www.san-x.co.jp/characters/rilakkuma/" target="_blank" rel="noreferrer">공식 캐릭터</a>
+              <a href="https://x.com/rilakkuma_gyr" target="_blank" rel="noreferrer">공식 X</a>
+            </div>
+          </article>
+        </div>
+        <div id="dashboardGrid" class="dashboard-grid"></div>
+      </section>
+
+      <section id="calendar" class="section-card fade-up stagger-2">
+        <div class="section-head">
+          <div>
+            <h2>나만의 일정 캘린더</h2>
+            <p class="calendar-note">
+              뉴스 카드에서 추가한 일정은 이 페이지 안에 저장되고, 같은 내용으로 Google Calendar 작성 페이지도 열 수 있어요.
+            </p>
+          </div>
+          <div class="pill-row">
+            <span class="pill">LocalStorage 저장</span>
+            <span class="pill">Google Calendar 링크</span>
+          </div>
+        </div>
+        <div class="calendar-layout">
+          <div class="calendar-panel">
+            <div class="calendar-toolbar">
+              <div>
+                <div class="soft-copy">월간 보기</div>
+                <h3 class="month-title" id="monthTitle">2026년 4월</h3>
+              </div>
+              <div class="toolbar-buttons">
+                <button class="btn btn-secondary" type="button" id="prevMonthBtn">이전</button>
+                <button class="btn btn-secondary" type="button" id="todayBtn">오늘</button>
+                <button class="btn btn-secondary" type="button" id="nextMonthBtn">다음</button>
+              </div>
+            </div>
+            <div class="month-grid" id="monthGrid"></div>
+          </div>
+          <div class="detail-panel">
+            <div class="soft-copy">선택한 날짜</div>
+            <h3 id="selectedDateTitle">일정을 확인해볼 날짜를 선택해 주세요</h3>
+            <div id="selectedDateMeta" class="meta-line"></div>
+            <div id="scheduleList" class="schedule-list">
+              <div class="empty-state">아직 저장된 일정이 없어요. 애니메이션 카드에서 일정을 담아보세요.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="travel" class="section-card fade-up stagger-3">
+        <div class="section-head">
+          <div>
+            <h2>일본 여행 일기 지도</h2>
+            <p class="section-intro">
+              네이버 블로그 여행 글을 도시별로 묶어 일본 열도 이미지 위에 올려둔 페이지예요. 마커에 마우스를 올리면 일정이 뜨고, 클릭하면 오른쪽에 전체 목록이 정리됩니다.
+            </p>
+          </div>
+          <div class="pill-row">
+            <span class="pill">일본 열도 이미지</span>
+            <span class="pill">도시별 hover 일정</span>
+            <span class="pill">블로그 원문 연결</span>
+          </div>
+        </div>
+        <div class="travel-layout">
+          <div class="map-panel">
+            <h3 style="margin-bottom: 14px;">일본 열도 위에서 여행 도시 보기</h3>
+            <div class="archipelago-map" id="archipelagoMap">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Japan-Archipelago-Outlined-Islands-Map.png" alt="일본 열도 지도 이미지">
+              <div id="cityPins"></div>
+            </div>
+            <div class="map-help-card">
+              <p class="field-note" style="margin: 0;">
+                블로그 RSS에서 읽힌 일본 여행 글을 도시별로 정리해 두고, 각 마커에서 해당 일정 목록과 원문 링크로 이동할 수 있게 만들었어요.
+              </p>
+            </div>
+          </div>
+          <div class="detail-panel">
+            <div class="soft-copy">현재 선택 도시</div>
+            <h3 id="travelRegionTitle">도쿄</h3>
+            <p id="travelRegionIntro" class="travel-meta">일본 열도 이미지의 마커를 올리거나 클릭하면 도시별 일정이 이곳에 정리돼요.</p>
+            <div id="travelFeatureCard" class="entry-card"></div>
+            <div id="placeList" class="place-list"></div>
+            <div class="map-embed-panel">
+              <iframe
+                id="travelMapFrame"
+                title="여행 장소 구글 지도"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Tokyo%20Station&z=13&output=embed">
+              </iframe>
+            </div>
+            <div id="travelEntryList" class="travel-entry-list"></div>
+          </div>
+        </div>
+        <div class="travel-form" style="margin-top: 18px;">
+          <h3 style="margin-bottom: 8px;">새 여행 기록 추가하기</h3>
+          <p class="field-note">입력한 내용은 이 브라우저에 저장돼요. 기존 블로그 글을 옮길 때는 원문 링크도 함께 남겨둘 수 있어요.</p>
+          <form id="travelForm">
+            <div class="form-grid">
+              <label>
+                지역
+                <select id="regionInput" required>
+                  <option value="hokkaido">홋카이도</option>
+                  <option value="tohoku">도호쿠</option>
+                  <option value="kanto" selected>간토</option>
+                  <option value="chubu">주부</option>
+                  <option value="kansai">간사이</option>
+                  <option value="chugoku">주고쿠</option>
+                  <option value="shikoku">시코쿠</option>
+                  <option value="kyushu">규슈</option>
+                  <option value="okinawa">오키나와</option>
+                </select>
+              </label>
+              <label>
+                일기 제목
+                <input id="titleInput" type="text" placeholder="예: 도쿄 시부야 덕질 산책" required>
+              </label>
+              <label>
+                장소 / 맛집
+                <input id="placeInput" type="text" placeholder="예: 시부야 PARCO, 우동집 하나마루" required>
+              </label>
+              <label>
+                추천 포인트
+                <input id="tipsInput" type="text" placeholder="예: 굿즈샵 동선이 좋아서 반나절 코스로 추천" required>
+              </label>
+              <label>
+                원문 링크
+                <input id="sourceInput" type="url" placeholder="https://blog.example.com/japan-trip-entry">
+              </label>
+            </div>
+            <label>
+              여행 메모
+              <textarea id="notesInput" placeholder="맛있었던 메뉴, 분위기, 다시 가고 싶은 이유를 적어보세요." required></textarea>
+            </label>
+            <label>
+              사진 링크
+              <input id="photoInput" type="url" placeholder="https://example.com/trip-photo.jpg">
+            </label>
+            <div>
+              <button class="btn btn-primary" type="submit">기록 저장하기</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <p class="footer-note">
+      이 페이지는 단일 HTML 파일로 동작하며, 뉴스 데이터와 여행 기록 구조를 쉽게 수정할 수 있도록 만들어졌습니다.
+    </p>
+  </div>
+
+  <script>
+    const CALENDAR_STORAGE_KEY = "my-hideout-calendar-events";
+    const TRAVEL_STORAGE_KEY = "my-hideout-travel-entries";
+
+    const animeNews = {
+      haikyu: [
+        {
+          id: "haikyu-news-1",
+          title: "이온몰 콜라보 개최 결정",
+          date: "2026-04-17",
+          type: "콜라보 / 이벤트",
+          summary: "이온몰 연계 콜라보가 공식 사이트 뉴스로 공지되었어요. 일정 체크용으로 담아두기 좋은 항목입니다.",
+          sourceName: "하이큐 공식 사이트 뉴스",
+          sourceUrl: "https://haikyu.jp/goods/page/",
+          socialName: "X 실시간 검색",
+          socialUrl: "https://x.com/search?q=%E3%83%8F%E3%82%A4%E3%82%AD%E3%83%A5%E3%83%BC%20%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%20OR%20%E3%82%B3%E3%83%A9%E3%83%9C&src=typed_query&f=live"
+        },
+        {
+          id: "haikyu-news-2",
+          title: "刺繍お名前タオル 선행 예약 시작",
+          date: "2026-05-01",
+          type: "굿즈 발매",
+          summary: "공식 굿즈 페이지에 2026년 5월 발매 예정으로 올라온 타월 굿즈예요.",
+          sourceName: "하이큐 공식 굿즈",
+          sourceUrl: "https://haikyu.jp/goods/",
+          socialName: "X 굿즈 검색",
+          socialUrl: "https://x.com/search?q=%E3%83%8F%E3%82%A4%E3%82%AD%E3%83%A5%E3%83%BC%20%E3%82%B0%E3%83%83%E3%82%BA&src=typed_query&f=live"
+        },
+        {
+          id: "haikyu-news-3",
+          title: "프로토콜 PV와 스페셜 애니메이션 체크",
+          date: "2026-04-28",
+          type: "신작 / 방영",
+          summary: "포털 메인에서 프로토콜 PV와 극장판/스페셜 애니메이션 관련 링크를 함께 확인할 수 있어요.",
+          sourceName: "하이큐 포털",
+          sourceUrl: "https://haikyu.jp/",
+          socialName: "X 신작 검색",
+          socialUrl: "https://x.com/search?q=%E3%83%8F%E3%82%A4%E3%82%AD%E3%83%A5%E3%83%BC%20PV%20OR%20%E6%96%B0%E4%BD%9C&src=typed_query&f=live"
+        }
+      ],
+      mha: [
+        {
+          id: "mha-news-1",
+          title: "FINAL SEASON 10월 4일 방영 시작",
+          date: "2025-10-04",
+          type: "신작 / 방영",
+          summary: "최종장 방송 시작일이 공식 사이트 뉴스에 공지된 항목이에요. 방영 시작을 캘린더에 챙기기 좋아요.",
+          sourceName: "히로아카 공식 사이트 뉴스",
+          sourceUrl: "https://www.heroaca.com/news/24483/",
+          socialName: "X FINAL SEASON 검색",
+          socialUrl: "https://x.com/search?q=%E3%83%92%E3%83%AD%E3%82%A2%E3%82%AB%20FINAL%20SEASON&src=typed_query&f=live"
+        },
+        {
+          id: "mha-news-2",
+          title: "MY VILLAIN ANIMALS FAIR! 개최",
+          date: "2025-03-14",
+          type: "굿즈 발매",
+          summary: "bones store 통신판매 페어와 일부 재판 소식이 함께 공개된 공식 뉴스예요.",
+          sourceName: "히로아카 공식 사이트 뉴스",
+          sourceUrl: "https://heroaca.com/news/23837/",
+          socialName: "X 굿즈 검색",
+          socialUrl: "https://x.com/search?q=%E3%83%92%E3%83%AD%E3%82%A2%E3%82%AB%20%E3%82%B0%E3%83%83%E3%82%BA&src=typed_query&f=live"
+        },
+        {
+          id: "mha-news-3",
+          title: "baseyard tokyo 팝업샵 상세 공개",
+          date: "2024-08-02",
+          type: "콜라보 / 이벤트",
+          summary: "기간 한정 팝업과 신규 비주얼 굿즈 중심의 이벤트 공지예요.",
+          sourceName: "히로아카 공식 사이트 뉴스",
+          sourceUrl: "https://heroaca.com/news/22192/",
+          socialName: "X 팝업 검색",
+          socialUrl: "https://x.com/search?q=%E3%83%92%E3%83%AD%E3%82%A2%E3%82%AB%20%E3%83%9D%E3%83%83%E3%83%97%E3%82%A2%E3%83%83%E3%83%97&src=typed_query&f=live"
+        }
+      ],
+      chiikawa: [
+        {
+          id: "chiikawa-news-1",
+          title: "영화 치이카와 인어의 섬의 비밀 공개 예정",
+          date: "2026-07-24",
+          type: "신작 / 방영",
+          summary: "치이카와 공식 종합 정보 사이트 메인에서 공개 일정이 확인되는 극장판 항목이에요.",
+          sourceName: "치이카와 인포",
+          sourceUrl: "https://chiikawa-info.jp/",
+          socialName: "X 영화 검색",
+          socialUrl: "https://x.com/search?q=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E6%98%A0%E7%94%BB&src=typed_query&f=live"
+        },
+        {
+          id: "chiikawa-news-2",
+          title: "치이카와 POP UP STORE 전국 순회",
+          date: "2026-04-25",
+          type: "콜라보 / 이벤트",
+          summary: "공식 POP UP STORE 페이지에서 지역별 개최 일정이 올라오는 행사 정보예요.",
+          sourceName: "치이카와 POP UP STORE",
+          sourceUrl: "https://chiikawa-info.jp/pus.html",
+          socialName: "X 팝업 검색",
+          socialUrl: "https://x.com/search?q=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20POP%20UP%20STORE&src=typed_query&f=live"
+        },
+        {
+          id: "chiikawa-news-3",
+          title: "치이카와 마켓 / 굿즈 공식 판매 채널 체크",
+          date: "2026-04-28",
+          type: "굿즈 발매",
+          summary: "공식 정보 사이트에서 치이카와 마켓과 상품/취급점 링크를 바로 확인할 수 있어요.",
+          sourceName: "치이카와 인포",
+          sourceUrl: "https://chiikawa-info.jp/",
+          socialName: "X 굿즈 검색",
+          socialUrl: "https://x.com/search?q=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%20%E3%82%B0%E3%83%83%E3%82%BA&src=typed_query&f=live"
+        }
+      ],
+      rilakkuma: [
+        {
+          id: "rilakkuma-news-1",
+          title: "애니메이션 리락쿠마 관련 신작 캐릭터 공개",
+          date: "2026-04-07",
+          type: "신작 / 방영",
+          summary: "공식 San-X 블로그에서 애니메이션 리락쿠마의 새 캐릭터와 공식 애니메이션 사이트/X 동선을 함께 안내하고 있어요.",
+          sourceName: "San-X 공식 블로그",
+          sourceUrl: "https://www.san-x.co.jp/en/blog/2026-04-post-0058140/",
+          socialName: "애니 공식 X",
+          socialUrl: "https://x.com/rilakkuma_anime"
+        },
+        {
+          id: "rilakkuma-news-2",
+          title: "Rilakkuma Store 4월 한정 노벨티와 신상품 공지",
+          date: "2026-03-19",
+          type: "굿즈 발매",
+          summary: "리락쿠마 스토어 공식 블로그에 4월 한정 증정품과 신상품 라인업이 정리되어 있어요.",
+          sourceName: "Rilakkuma Store 공식 블로그",
+          sourceUrl: "https://www.san-x.co.jp/en/store-blogs/2026-03-post-0437210",
+          socialName: "스토어 공식 X",
+          socialUrl: "https://twitter.com/_rks_official"
+        },
+        {
+          id: "rilakkuma-news-3",
+          title: "Relanova 애니메이션 리락쿠마 인형 발매",
+          date: "2026-03-26",
+          type: "콜라보 / 이벤트",
+          summary: "애니메이션 공개에 맞춘 Relanova 인증점 / San-X Net Shop 판매 공지가 올라온 항목이에요.",
+          sourceName: "San-X 공식 블로그",
+          sourceUrl: "https://www.san-x.co.jp/en/blog/2026-03-post-0928040",
+          socialName: "리락쿠마 공식 X",
+          socialUrl: "https://x.com/rilakkuma_gyr"
+        }
+      ]
+    };
+
+    const animeMeta = {
+      haikyu: {
+        label: "하이큐",
+        color: "#eead76"
+      },
+      mha: {
+        label: "나의 히어로 아카데미아",
+        color: "#7ab28d"
+      },
+      chiikawa: {
+        label: "치이카와",
+        color: "#d9897e"
+      },
+      rilakkuma: {
+        label: "리락쿠마",
+        color: "#6d88c6"
+      }
+    };
+
+    const regionInfo = {
+      hokkaido: {
+        label: "홋카이도",
+        intro: "눈 내리는 풍경, 따뜻한 스프카레, 여유로운 산책 기록이 잘 어울리는 지역이에요."
+      },
+      tohoku: {
+        label: "도호쿠",
+        intro: "온천과 조용한 골목, 소도시 감성을 메모하기 좋은 여행 기록 칸이에요."
+      },
+      kanto: {
+        label: "간토",
+        intro: "도쿄를 중심으로 카페와 굿즈샵, 동네 산책 기록이 쌓이는 페이지예요."
+      },
+      chubu: {
+        label: "주부",
+        intro: "나고야와 알프스 지역, 전통 거리와 로컬 음식 메모를 담아두기 좋아요."
+      },
+      kansai: {
+        label: "간사이",
+        intro: "오사카, 교토, 고베처럼 다시 찾고 싶은 코스를 정리해두기 좋은 공간이에요."
+      },
+      chugoku: {
+        label: "주고쿠",
+        intro: "히로시마와 오카야마의 풍경, 역사, 먹거리 메모를 담기 좋아요."
+      },
+      shikoku: {
+        label: "시코쿠",
+        intro: "한적한 바다 풍경과 우동, 소도시 여정을 적어두기 좋은 칸이에요."
+      },
+      kyushu: {
+        label: "규슈",
+        intro: "후쿠오카, 유후인, 나가사키처럼 맛과 풍경이 진한 여행의 기억을 담아요."
+      },
+      okinawa: {
+        label: "오키나와",
+        intro: "바다 색, 기념품, 느긋한 일정 메모가 잘 어울리는 남쪽의 기록장이에요."
+      }
+    };
+
+    const blogTravelPosts = [
+      { id: "trip-kagoshima-1", city: "가고시마", region: "kyushu", date: "2025-12-30", title: "가고시마 day 1", sourceUrl: "https://blog.naver.com/thra123/224150326381?fromRss=true&trackingCode=rss" },
+      { id: "trip-kagoshima-2", city: "가고시마", region: "kyushu", date: "2025-12-31", title: "가고시마 day 2", sourceUrl: "https://blog.naver.com/thra123/224150350194?fromRss=true&trackingCode=rss" },
+      { id: "trip-kagoshima-3", city: "가고시마", region: "kyushu", date: "2026-01-01", title: "가고시마 day 3", sourceUrl: "https://blog.naver.com/thra123/224150370497?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-nagoya-1", city: "나고야", region: "chubu", date: "2025-10-01", title: "일본 나고야 day 1", sourceUrl: "https://blog.naver.com/thra123/224038004824?fromRss=true&trackingCode=rss" },
+      { id: "trip-kyoto-1", city: "교토", region: "kansai", date: "2025-10-02", title: "일본 교토 day 2", sourceUrl: "https://blog.naver.com/thra123/224038074507?fromRss=true&trackingCode=rss" },
+      { id: "trip-nagoya-2", city: "나고야", region: "chubu", date: "2025-10-03", title: "일본 나고야 day 3", sourceUrl: "https://blog.naver.com/thra123/224150284070?fromRss=true&trackingCode=rss" },
+      { id: "trip-nagoya-3", city: "나고야", region: "chubu", date: "2025-10-04", title: "나고야 day 4", sourceUrl: "https://blog.naver.com/thra123/224150308782?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-shizuoka-1", city: "시즈오카", region: "chubu", date: "2025-06-15", title: "일본 시즈오카 day 1", sourceUrl: "https://blog.naver.com/thra123/223948993383?fromRss=true&trackingCode=rss" },
+      { id: "trip-shizuoka-2", city: "시즈오카", region: "chubu", date: "2025-06-16", title: "일본 시즈오카 day 2", sourceUrl: "https://blog.naver.com/thra123/223949102913?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-hiroshima-1", city: "히로시마", region: "chugoku", date: "2025-05-25", title: "일본 히로시마 day 1", sourceUrl: "https://blog.naver.com/thra123/223915537081?fromRss=true&trackingCode=rss" },
+      { id: "trip-hiroshima-2", city: "히로시마", region: "chugoku", date: "2025-05-26", title: "일본 히로시마 day 2", sourceUrl: "https://blog.naver.com/thra123/223915565699?fromRss=true&trackingCode=rss" },
+      { id: "trip-hiroshima-3", city: "히로시마", region: "chugoku", date: "2025-05-27", title: "일본 히로시마 day 3", sourceUrl: "https://blog.naver.com/thra123/223915616041?fromRss=true&trackingCode=rss" },
+      { id: "trip-hiroshima-4", city: "히로시마", region: "chugoku", date: "2025-07-26", title: "일본 히로시마 day 4", sourceUrl: "https://blog.naver.com/thra123/223948710618?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-tokyo-1", city: "도쿄", region: "kanto", date: "2025-03-02", title: "일본 도쿄 day 1", sourceUrl: "https://blog.naver.com/thra123/223855431501?fromRss=true&trackingCode=rss" },
+      { id: "trip-tokyo-2", city: "도쿄", region: "kanto", date: "2025-03-03", title: "일본 도쿄 day 2", sourceUrl: "https://blog.naver.com/thra123/223892080852?fromRss=true&trackingCode=rss" },
+      { id: "trip-tokyo-3", city: "도쿄", region: "kanto", date: "2025-03-04", title: "일본 도쿄 day 3", sourceUrl: "https://blog.naver.com/thra123/223915488407?fromRss=true&trackingCode=rss" },
+      { id: "trip-tokyo-4", city: "도쿄", region: "kanto", date: "2025-03-05", title: "일본 도쿄 day 4", sourceUrl: "https://blog.naver.com/thra123/223915506316?fromRss=true&trackingCode=rss" },
+      { id: "trip-tokyo-5", city: "도쿄", region: "kanto", date: "2024-06-06", title: "일본 도쿄 day 1 - 피치항공, 긴자, 도쿄역", sourceUrl: "https://blog.naver.com/thra123/223488525999?fromRss=true&trackingCode=rss" },
+      { id: "trip-tokyo-6", city: "도쿄", region: "kanto", date: "2024-06-07", title: "일본 도쿄 day 2 - 신주쿠교엔, 하라주쿠, 시부야", sourceUrl: "https://blog.naver.com/thra123/223496547294?fromRss=true&trackingCode=rss" },
+      { id: "trip-tokyo-7", city: "도쿄", region: "kanto", date: "2024-06-08", title: "일본 도쿄 day 3 - 우에노공원, 아키하바라, 하네다공항", sourceUrl: "https://blog.naver.com/thra123/223496632378?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-kumamoto-1", city: "구마모토", region: "kyushu", date: "2025-01-23", title: "일본 구마모토 day 1", sourceUrl: "https://blog.naver.com/thra123/223770716199?fromRss=true&trackingCode=rss" },
+      { id: "trip-kumamoto-2", city: "구마모토", region: "kyushu", date: "2025-01-24", title: "일본 구마모토 day 2", sourceUrl: "https://blog.naver.com/thra123/223770743684?fromRss=true&trackingCode=rss" },
+      { id: "trip-kumamoto-3", city: "구마모토", region: "kyushu", date: "2025-01-25", title: "일본 구마모토 day 3", sourceUrl: "https://blog.naver.com/thra123/223770758274?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-takamatsu-1", city: "다카마쓰", region: "shikoku", date: "2024-12-28", title: "일본 다카마쓰 day 1", sourceUrl: "https://blog.naver.com/thra123/223715168604?fromRss=true&trackingCode=rss" },
+      { id: "trip-takamatsu-2", city: "다카마쓰", region: "shikoku", date: "2024-12-29", title: "일본 다카마쓰 day 2", sourceUrl: "https://blog.naver.com/thra123/223715197262?fromRss=true&trackingCode=rss" },
+      { id: "trip-takamatsu-3", city: "다카마쓰", region: "shikoku", date: "2024-12-30", title: "일본 다카마쓰 day 3", sourceUrl: "https://blog.naver.com/thra123/223715227758?fromRss=true&trackingCode=rss" },
+      { id: "trip-takamatsu-4", city: "다카마쓰", region: "shikoku", date: "2024-12-31", title: "일본 다카마쓰 day 4", sourceUrl: "https://blog.naver.com/thra123/223770651132?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-okinawa-1", city: "오키나와", region: "okinawa", date: "2024-11-04", title: "일본 오키나와 day 1", sourceUrl: "https://blog.naver.com/thra123/223659413610?fromRss=true&trackingCode=rss" },
+      { id: "trip-okinawa-2", city: "오키나와", region: "okinawa", date: "2024-11-05", title: "일본 오키나와 day 2 - 북부투어 1", sourceUrl: "https://blog.naver.com/thra123/223659450531?fromRss=true&trackingCode=rss" },
+      { id: "trip-okinawa-3", city: "오키나와", region: "okinawa", date: "2024-11-05", title: "일본 오키나와 day 2 - 북부투어 2", sourceUrl: "https://blog.naver.com/thra123/223659492728?fromRss=true&trackingCode=rss" },
+      { id: "trip-okinawa-4", city: "오키나와", region: "okinawa", date: "2024-11-06", title: "일본 오키나와 day 3", sourceUrl: "https://blog.naver.com/thra123/223664141619?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-matsuyama-1", city: "마쓰야마", region: "shikoku", date: "2024-09-07", title: "일본 마쓰야마 day 1", sourceUrl: "https://blog.naver.com/thra123/223656381812?fromRss=true&trackingCode=rss" },
+      { id: "trip-matsuyama-2", city: "마쓰야마", region: "shikoku", date: "2024-09-08", title: "일본 마쓰야마 day 2", sourceUrl: "https://blog.naver.com/thra123/223656432634?fromRss=true&trackingCode=rss" },
+      { id: "trip-matsuyama-3", city: "마쓰야마", region: "shikoku", date: "2024-09-09", title: "일본 마쓰야마 day 3", sourceUrl: "https://blog.naver.com/thra123/223656461451?fromRss=true&trackingCode=rss" },
+
+      { id: "trip-fukuoka-1", city: "후쿠오카", region: "kyushu", date: "2024-05-25", title: "일본 후쿠오카 day 1", sourceUrl: "https://blog.naver.com/thra123/223465083448?fromRss=true&trackingCode=rss" },
+      { id: "trip-fukuoka-2", city: "후쿠오카", region: "kyushu", date: "2024-05-26", title: "일본 후쿠오카 day 2 - 하이큐!", sourceUrl: "https://blog.naver.com/thra123/223465187825?fromRss=true&trackingCode=rss" },
+      { id: "trip-fukuoka-3", city: "후쿠오카", region: "kyushu", date: "2024-05-26", title: "일본 후쿠오카 day 2 - 이토시마", sourceUrl: "https://blog.naver.com/thra123/223465155886?fromRss=true&trackingCode=rss" },
+      { id: "trip-fukuoka-4", city: "후쿠오카", region: "kyushu", date: "2024-05-27", title: "일본 후쿠오카 3day", sourceUrl: "https://blog.naver.com/thra123/223467924767?fromRss=true&trackingCode=rss" },
+      { id: "trip-fukuoka-5", city: "후쿠오카", region: "kyushu", date: "2024-05-28", title: "일본 후쿠오카 day 4", sourceUrl: "https://blog.naver.com/thra123/223467962929?fromRss=true&trackingCode=rss" }
+    ];
+
+    const cityMeta = {
+      "도쿄": {
+        left: 60, top: 43,
+        intro: "도쿄 일정들이 가장 많이 쌓여 있는 도시예요. 이동 동선과 덕질 코스가 뚜렷하게 잡혀 있어요.",
+        feature: "메인 동선: 긴자 → 도쿄역 → 신주쿠교엔 → 하라주쿠 → 시부야 → 우에노공원 → 아키하바라 → 하네다공항",
+        places: [
+          { name: "도쿄역", type: "이동 / 랜드마크", query: "Tokyo Station" },
+          { name: "긴자", type: "쇼핑 거리", query: "Ginza Tokyo" },
+          { name: "신주쿠교엔", type: "공원", query: "Shinjuku Gyoen" },
+          { name: "하라주쿠", type: "쇼핑 거리", query: "Harajuku Tokyo" },
+          { name: "시부야", type: "쇼핑 / 굿즈샵", query: "Shibuya PARCO" },
+          { name: "우에노공원", type: "공원", query: "Ueno Park" },
+          { name: "아키하바라", type: "굿즈샵 / 전자상가", query: "Akihabara" },
+          { name: "하네다공항", type: "공항", query: "Haneda Airport" }
+        ]
+      },
+      "시즈오카": {
+        left: 55, top: 48,
+        intro: "시즈오카 여행은 2일 일정으로 정리되어 있어요.",
+        feature: "메인 동선: 시즈오카역 주변 → 시내 산책 → 로컬 먹거리",
+        places: [
+          { name: "시즈오카역", type: "이동 / 중심지", query: "Shizuoka Station" },
+          { name: "시즈오카 시내", type: "산책", query: "Shizuoka City" }
+        ]
+      },
+      "나고야": {
+        left: 48, top: 50,
+        intro: "나고야 일정은 3개의 글로 이어져 있어요.",
+        feature: "메인 동선: 나고야역 중심 이동 + 시내 먹거리와 쇼핑",
+        places: [
+          { name: "나고야역", type: "이동 / 중심지", query: "Nagoya Station" },
+          { name: "사카에", type: "쇼핑 거리", query: "Sakae Nagoya" },
+          { name: "오스 상점가", type: "굿즈샵 / 쇼핑", query: "Osu Shopping District" }
+        ]
+      },
+      "교토": {
+        left: 45, top: 51,
+        intro: "교토 기록은 현재 RSS 기준으로 day 2 글이 잡혀 있어요.",
+        feature: "메인 동선: 교토역 권역과 대표 관광 동선 중심",
+        places: [
+          { name: "교토역", type: "이동 / 중심지", query: "Kyoto Station" },
+          { name: "기온", type: "산책", query: "Gion Kyoto" },
+          { name: "니시키시장", type: "먹거리", query: "Nishiki Market Kyoto" }
+        ]
+      },
+      "히로시마": {
+        left: 35, top: 56,
+        intro: "히로시마 일정은 여러 시점의 여행 글이 누적되어 있어요.",
+        feature: "메인 동선: 히로시마역 → 시내 중심가 → 관광 / 먹거리",
+        places: [
+          { name: "히로시마역", type: "이동 / 중심지", query: "Hiroshima Station" },
+          { name: "평화기념공원", type: "관광", query: "Hiroshima Peace Memorial Park" },
+          { name: "혼도리", type: "쇼핑 거리", query: "Hondori Hiroshima" }
+        ]
+      },
+      "다카마쓰": {
+        left: 43, top: 58,
+        intro: "다카마쓰 여행은 4일 일정으로 정리돼 있어요.",
+        feature: "메인 동선: 다카마쓰역 → 시내 → 우동 중심 코스",
+        places: [
+          { name: "다카마쓰역", type: "이동 / 중심지", query: "Takamatsu Station" },
+          { name: "리쓰린 공원", type: "관광", query: "Ritsurin Garden" },
+          { name: "다카마쓰 우동 거리", type: "먹거리", query: "Takamatsu udon" }
+        ]
+      },
+      "마쓰야마": {
+        left: 37, top: 60,
+        intro: "마쓰야마 여행은 3일 일정으로 기록돼 있어요.",
+        feature: "메인 동선: 마쓰야마역 → 도고온천 → 시내 산책",
+        places: [
+          { name: "마쓰야마역", type: "이동 / 중심지", query: "Matsuyama Station Ehime" },
+          { name: "도고온천", type: "관광", query: "Dogo Onsen" }
+        ]
+      },
+      "후쿠오카": {
+        left: 23, top: 61,
+        intro: "후쿠오카 일정에는 시내 일정과 이토시마 일정이 함께 들어 있어요.",
+        feature: "메인 동선: 하카타역 → 캐널시티 → 이토시마 + 하이큐 관련 방문",
+        places: [
+          { name: "하카타역", type: "이동 / 중심지", query: "Hakata Station" },
+          { name: "캐널시티 하카타", type: "쇼핑 / 산책", query: "Canal City Hakata" },
+          { name: "이토시마", type: "근교 드라이브", query: "Itoshima Fukuoka" },
+          { name: "텐진", type: "쇼핑 거리", query: "Tenjin Fukuoka" }
+        ]
+      },
+      "구마모토": {
+        left: 19, top: 67,
+        intro: "구마모토 여행은 3일 일정으로 정리돼 있어요.",
+        feature: "메인 동선: 구마모토역 / 시내 → 성 주변 동선",
+        places: [
+          { name: "구마모토역", type: "이동 / 중심지", query: "Kumamoto Station" },
+          { name: "구마모토성", type: "관광", query: "Kumamoto Castle" },
+          { name: "시모토리", type: "쇼핑 / 먹거리", query: "Shimotori Kumamoto" }
+        ]
+      },
+      "가고시마": {
+        left: 14, top: 73,
+        intro: "가고시마 여행은 최신 일정 기준 3개의 day 글이 연결돼 있어요.",
+        feature: "메인 동선: 가고시마 중앙역 → 텐몬칸 → 세븐일레븐 치이카와 콜라보 / 굿즈 탐방",
+        places: [
+          { name: "가고시마중앙역", type: "이동 / 중심지", query: "Kagoshima-Chuo Station" },
+          { name: "텐몬칸", type: "먹거리 / 쇼핑", query: "Tenmonkan Kagoshima" },
+          { name: "세븐일레븐", type: "콜라보 굿즈", query: "7-Eleven Tenmonkan Kagoshima" },
+          { name: "치이카와 굿즈 탐방", type: "굿즈샵", query: "Chiikawa Kagoshima" }
+        ]
+      },
+      "오키나와": {
+        left: 9, top: 86,
+        intro: "오키나와 일정은 북부투어까지 포함된 3일치 기록이에요.",
+        feature: "메인 동선: 나하 → 북부투어 → 해변 / 관광 코스",
+        places: [
+          { name: "나하공항", type: "이동", query: "Naha Airport" },
+          { name: "국제거리", type: "쇼핑 / 먹거리", query: "Kokusai Dori" },
+          { name: "오키나와 북부", type: "투어", query: "Northern Okinawa" }
+        ]
+      }
+    };
+
+    const cityPlaceRecords = {
+      "도쿄": [
+        {
+          name: "신주쿠교엔",
+          type: "공원 / 산책",
+          query: "Shinjuku Gyoen",
+          excerpts: [
+            { memo: "도심 한가운데인데도 숨 돌리기 좋은 공원 코스로 남겨둔 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223496547294?fromRss=true&trackingCode=rss" },
+            { memo: "입구와 온실, 스타벅스까지 이어지는 동선이 하루 코스로 묶여 있어요.", sourceUrl: "https://blog.naver.com/thra123/223496547294?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "키르훼봉 도쿄",
+          type: "디저트 / 카페",
+          query: "Qu'il Fait Bon Tokyo",
+          excerpts: [
+            { memo: "도쿄 디저트 코스에서 타르트 맛집으로 기록한 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223496547294?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "하라주쿠 키디랜드",
+          type: "굿즈샵",
+          query: "Kiddy Land Harajuku",
+          excerpts: [
+            { memo: "하라주쿠 쇼핑 동선 속 캐릭터 굿즈 코스로 남겨둔 곳이에요.", sourceUrl: "https://blog.naver.com/thra123/223496547294?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "시부야 PARCO",
+          type: "굿즈샵 / 쇼핑",
+          query: "Shibuya PARCO",
+          excerpts: [
+            { memo: "도쿄 치이카와와 굿즈 중심 코스를 묶을 때 핵심 축으로 잡힌 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223496547294?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "우에노공원",
+          type: "공원 / 산책",
+          query: "Ueno Park",
+          excerpts: [
+            { memo: "도쿄 마지막 날 동선에서 여유롭게 들른 공원 코스로 기록돼 있어요.", sourceUrl: "https://blog.naver.com/thra123/223496632378?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "아키하바라",
+          type: "굿즈샵 / 전자상가",
+          query: "Akihabara",
+          excerpts: [
+            { memo: "오타쿠 여행 느낌이 가장 진하게 남는 동선으로 이어진 지역이에요.", sourceUrl: "https://blog.naver.com/thra123/223496632378?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "후쿠오카": [
+        {
+          name: "텐진 유니클로",
+          type: "쇼핑 / 굿즈",
+          query: "UNIQLO Tenjin Fukuoka",
+          excerpts: [
+            { memo: "하이큐 관련 아이템 체크와 텐진 쇼핑 동선이 함께 묶인 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223465187825?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "점프샵",
+          type: "굿즈샵",
+          query: "Jump Shop Fukuoka",
+          excerpts: [
+            { memo: "후쿠오카에서 애니 굿즈를 가장 집중적으로 본 곳으로 남겨둔 코스예요.", sourceUrl: "https://blog.naver.com/thra123/223465187825?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "캐널시티 하카타",
+          type: "쇼핑몰 / 가챠",
+          query: "Canal City Hakata",
+          excerpts: [
+            { memo: "하이큐, 가챠, 카페 동선이 한 번에 모여 있어 후쿠오카 기록의 중심처럼 보이는 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223465187825?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "호시노커피",
+          type: "카페",
+          query: "Hoshino Coffee Canal City Hakata",
+          excerpts: [
+            { memo: "쇼핑 중간에 쉬어가기 좋은 카페 코스로 따로 남긴 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223465187825?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "이토시마",
+          type: "근교 드라이브",
+          query: "Itoshima Fukuoka",
+          excerpts: [
+            { memo: "후쿠오카 시내와는 다른 분위기의 바다 쪽 일정으로 별도 기록이 있는 곳이에요.", sourceUrl: "https://blog.naver.com/thra123/223465155886?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "가고시마": [
+        {
+          name: "텐몬칸",
+          type: "먹거리 / 쇼핑",
+          query: "Tenmonkan Kagoshima",
+          excerpts: [
+            { memo: "가고시마 맛집과 쇼핑 동선이 가장 촘촘하게 모이는 구역으로 보이는 장소예요.", sourceUrl: "https://blog.naver.com/thra123/224150326381?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "세븐일레븐",
+          type: "콜라보 굿즈",
+          query: "7-Eleven Tenmonkan Kagoshima",
+          excerpts: [
+            { memo: "치이카와 세븐일레븐 콜라보를 확인한 핵심 동선으로 남겨져 있어요.", sourceUrl: "https://blog.naver.com/thra123/224150326381?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "가고시마 굿즈샵",
+          type: "굿즈샵 / 피규어",
+          query: "Figure shop Kagoshima",
+          excerpts: [
+            { memo: "피규어와 하이큐 굿즈를 만지작거리며 본 오타쿠 여행 포인트가 여기에 모여 있어요.", sourceUrl: "https://blog.naver.com/thra123/224150326381?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "히로시마": [
+        {
+          name: "마쓰다 줌줌 스타디움",
+          type: "야구장 / 굿즈",
+          query: "Mazda Zoom-Zoom Stadium Hiroshima",
+          excerpts: [
+            { memo: "히로시마 카프와 야구장 굿즈 동선이 기록의 메인 축처럼 보여요.", sourceUrl: "https://blog.naver.com/thra123/223915537081?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "점프샵",
+          type: "굿즈샵",
+          query: "Jump Shop Hiroshima",
+          excerpts: [
+            { memo: "히로시마에서 하이큐 굿즈를 챙긴 곳으로 읽히는 키워드예요.", sourceUrl: "https://blog.naver.com/thra123/223915537081?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "히로시마 카페",
+          type: "카페",
+          query: "Cafe Hiroshima",
+          excerpts: [
+            { memo: "맛집과 카페를 함께 적어 둔 느긋한 도시 코스가 함께 보이는 기록이에요.", sourceUrl: "https://blog.naver.com/thra123/223915565699?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "나고야": [
+        {
+          name: "야바톤",
+          type: "맛집",
+          query: "Yabaton Nagoya",
+          excerpts: [
+            { memo: "나고야 대표 먹거리 코스에서 가장 먼저 눈에 띄는 식당 키워드예요.", sourceUrl: "https://blog.naver.com/thra123/224038004824?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "오스 상점가",
+          type: "쇼핑 / 먹거리",
+          query: "Osu Shopping District",
+          excerpts: [
+            { memo: "쇼핑, 당고, 카페, 굿즈샵이 한 번에 이어지는 핵심 동선으로 보여요.", sourceUrl: "https://blog.naver.com/thra123/224038004824?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "나고야성",
+          type: "관광",
+          query: "Nagoya Castle",
+          excerpts: [
+            { memo: "오타쿠 쇼핑 코스와 별개로 나고야 여행의 대표 관광 포인트로 남겨져 있어요.", sourceUrl: "https://blog.naver.com/thra123/224150284070?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "몬자야끼 맛집",
+          type: "맛집",
+          query: "Monjayaki Nagoya",
+          excerpts: [
+            { memo: "메뉴 추천까지 함께 적어둔 식사 코스로 기록된 장소예요.", sourceUrl: "https://blog.naver.com/thra123/224150284070?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "교토": [
+        {
+          name: "기요미즈데라",
+          type: "관광",
+          query: "Kiyomizu-dera",
+          excerpts: [
+            { memo: "당일치기 교토 코스에서 가장 대표적으로 잡히는 관광 동선이에요.", sourceUrl: "https://blog.naver.com/thra123/224038074507?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "후시미이나리 신사",
+          type: "관광",
+          query: "Fushimi Inari Taisha",
+          excerpts: [
+            { memo: "교토 대표 풍경을 보러 간 일정으로 따로 눈에 띄는 장소예요.", sourceUrl: "https://blog.naver.com/thra123/224038074507?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "모구모구혼포",
+          type: "굿즈샵",
+          query: "Mogumogu Honpo Kyoto",
+          excerpts: [
+            { memo: "치이카와와 굿즈샵 키워드가 겹쳐 보이는 교토 쇼핑 포인트예요.", sourceUrl: "https://blog.naver.com/thra123/224038074507?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "소우소우 교토",
+          type: "쇼핑",
+          query: "SOU・SOU Kyoto",
+          excerpts: [
+            { memo: "교토다운 감성 쇼핑 동선으로 적어둔 장소로 읽혀요.", sourceUrl: "https://blog.naver.com/thra123/224038074507?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "시즈오카": [
+        {
+          name: "사와카야 함바그",
+          type: "맛집",
+          query: "Sawayaka Shizuoka",
+          excerpts: [
+            { memo: "시즈오카 음식 기록에서 가장 대표적인 먹거리 포인트로 보이는 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223948993383?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "스루가야 본점",
+          type: "굿즈샵",
+          query: "Surugaya Main Store Shizuoka",
+          excerpts: [
+            { memo: "피규어와 애니 굿즈 탐방 코스의 핵심 지점처럼 남겨둔 곳이에요.", sourceUrl: "https://blog.naver.com/thra123/223948993383?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "토리키조쿠",
+          type: "이자카야",
+          query: "Torikizoku Shizuoka",
+          excerpts: [
+            { memo: "저녁 술집 코스로 적어둔 장소라 하루 마무리 느낌이 강한 기록이에요.", sourceUrl: "https://blog.naver.com/thra123/223949102913?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "구마모토": [
+        {
+          name: "구마모토 돈키호테",
+          type: "쇼핑",
+          query: "Don Quijote Kumamoto",
+          excerpts: [
+            { memo: "쇼핑과 생활용품, 굿즈를 함께 챙긴 코스로 보이는 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223770716199?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "애니메이트 구마모토",
+          type: "굿즈샵",
+          query: "Animate Kumamoto",
+          excerpts: [
+            { memo: "구마모토 오타쿠 동선에서 가장 분명한 굿즈샵 키워드예요.", sourceUrl: "https://blog.naver.com/thra123/223770716199?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "무인양품",
+          type: "쇼핑",
+          query: "MUJI Kumamoto",
+          excerpts: [
+            { memo: "도시 쇼핑 루트에서 자연스럽게 함께 본 곳으로 보이는 기록이에요.", sourceUrl: "https://blog.naver.com/thra123/223770743684?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "오키나와": [
+        {
+          name: "호시노 리조트 오키나와",
+          type: "숙소",
+          query: "Hoshino Resorts Okinawa",
+          excerpts: [
+            { memo: "가족 여행의 숙소 중심축으로 가장 먼저 읽히는 장소예요.", sourceUrl: "https://blog.naver.com/thra123/223659413610?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "쿠라스시",
+          type: "맛집",
+          query: "Kura Sushi Okinawa",
+          excerpts: [
+            { memo: "오키나와 먹거리 기록 중 비교적 명확한 식당 키워드예요.", sourceUrl: "https://blog.naver.com/thra123/223659413610?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "나하 메인플레이스",
+          type: "쇼핑",
+          query: "Naha Main Place",
+          excerpts: [
+            { memo: "쇼핑과 동선 정리의 중심처럼 잡히는 오키나와 시내 포인트예요.", sourceUrl: "https://blog.naver.com/thra123/223659413610?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "다카마쓰": [
+        {
+          name: "우카쿠 우동",
+          type: "맛집",
+          query: "Ukaku Udon Takamatsu",
+          excerpts: [
+            { memo: "다카마쓰 하면 빠질 수 없는 우동 코스로 가장 구체적인 장소명이 남아 있어요.", sourceUrl: "https://blog.naver.com/thra123/223715168604?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "돈키호테",
+          type: "쇼핑",
+          query: "Don Quijote Takamatsu",
+          excerpts: [
+            { memo: "쇼핑과 편의점, 가챠 동선이 함께 묶이는 시내 코스로 보여요.", sourceUrl: "https://blog.naver.com/thra123/223715197262?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "세븐일레븐 콜라보",
+          type: "굿즈 / 편의점",
+          query: "7-Eleven Takamatsu",
+          excerpts: [
+            { memo: "치이카와 콜라보 굿즈를 확인한 편의점 루트가 함께 기록돼 있어요.", sourceUrl: "https://blog.naver.com/thra123/223715227758?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ],
+      "마쓰야마": [
+        {
+          name: "장어 맛집",
+          type: "맛집",
+          query: "Unagi Matsuyama",
+          excerpts: [
+            { memo: "마쓰야마 기록에서 식사 포인트로 남겨 둔 대표 키워드예요.", sourceUrl: "https://blog.naver.com/thra123/223656381812?fromRss=true&trackingCode=rss" }
+          ]
+        },
+        {
+          name: "마쓰야마 카페",
+          type: "카페",
+          query: "Cafe Matsuyama Ehime",
+          excerpts: [
+            { memo: "소도시 여행 특유의 여유로운 카페 코스로 읽히는 곳이에요.", sourceUrl: "https://blog.naver.com/thra123/223656432634?fromRss=true&trackingCode=rss" }
+          ]
+        }
+      ]
+    };
+
+    const baseTravelEntries = [
+      {
+        id: "travel-kanto-1",
+        region: "kanto",
+        title: "도쿄 시부야 애니메이션 산책",
+        place: "시부야 PARCO, 미야시타 파크 근처 카페",
+        notes: "굿즈샵 동선이 짧게 이어져서 천천히 둘러보기 좋았고, 저녁에는 골목 분위기가 특히 예뻤어요.",
+        tips: "평일 오전에 가면 매장 구경이 훨씬 편하고, 카페는 창가 자리가 분위기 최고였어요.",
+        photoUrl: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80",
+        sourceUrl: ""
+      },
+      {
+        id: "travel-kansai-1",
+        region: "kansai",
+        title: "오사카 난바 먹거리 메모",
+        place: "난바 타코야키집, 도톤보리 규카츠",
+        notes: "간판 불빛이 반짝이는 저녁 시간이 가장 여행 온 기분이 났고, 줄이 길어도 회전이 빨랐어요.",
+        tips: "오후 늦게부터 사람이 몰리니 4시쯤 미리 먹는 코스를 추천해요.",
+        photoUrl: "https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80",
+        sourceUrl: ""
+      },
+      {
+        id: "travel-kyushu-1",
+        region: "kyushu",
+        title: "후쿠오카 하카타 라멘 하루",
+        place: "하카타역 근처 라멘집, 캐널시티 산책",
+        notes: "짧은 일정이어도 역 주변만 잘 돌아도 꽤 알차고, 밤 공기가 시원해서 걷기 좋았어요.",
+        tips: "캐널시티 분수쇼 시간을 맞추면 저녁 산책 코스로 딱 좋아요.",
+        photoUrl: "https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=900&q=80",
+        sourceUrl: ""
+      }
+    ];
+
+    const dashboardGrid = document.getElementById("dashboardGrid");
+    const todayLabel = document.getElementById("todayLabel");
+    const monthGrid = document.getElementById("monthGrid");
+    const monthTitle = document.getElementById("monthTitle");
+    const selectedDateTitle = document.getElementById("selectedDateTitle");
+    const selectedDateMeta = document.getElementById("selectedDateMeta");
+    const scheduleList = document.getElementById("scheduleList");
+    const travelRegionTitle = document.getElementById("travelRegionTitle");
+    const travelRegionIntro = document.getElementById("travelRegionIntro");
+    const travelEntryList = document.getElementById("travelEntryList");
+    const travelForm = document.getElementById("travelForm");
+    const cityPins = document.getElementById("cityPins");
+    const travelFeatureCard = document.getElementById("travelFeatureCard");
+    const placeList = document.getElementById("placeList");
+    const travelMapFrame = document.getElementById("travelMapFrame");
+
+    const now = new Date();
+    let currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    let selectedDate = formatDateLocal(now);
+    let selectedRegion = "kanto";
+    let selectedTravelCity = "도쿄";
+    let selectedPlaceQuery = "Tokyo Station";
+    let calendarEvents = loadStorage(CALENDAR_STORAGE_KEY, []);
+    let travelEntries = [...baseTravelEntries, ...loadStorage(TRAVEL_STORAGE_KEY, [])];
+
+    renderHeroDate();
+    renderDashboard();
+    renderCalendar();
+    renderTravelMap();
+    renderTravelCity(selectedTravelCity);
+    bindEvents();
+
+    function renderHeroDate() {
+      const formatter = new Intl.DateTimeFormat("ko-KR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long"
+      });
+      todayLabel.textContent = formatter.format(now);
+    }
+
+    function renderDashboard() {
+      dashboardGrid.innerHTML = "";
+      Object.entries(animeNews).forEach(([key, items], columnIndex) => {
+        const column = document.createElement("article");
+        column.className = "anime-column fade-up stagger-" + ((columnIndex % 4) + 1);
+        column.innerHTML = `
+          <div class="anime-header">
+            <div>
+              <div class="soft-copy">공식 출처 기반</div>
+              <h3>${animeMeta[key].label}</h3>
+            </div>
+            <div class="anime-count">${items.length}</div>
+          </div>
+          <div class="news-stack"></div>
+        `;
+
+        const newsStack = column.querySelector(".news-stack");
+        items
+          .slice()
+          .sort((a, b) => new Date(b.date) - new Date(a.date))
+          .forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "news-card";
+            card.innerHTML = `
+              <div class="news-top">
+                <span class="type-tag">${item.type}</span>
+                <span class="news-date">${formatDateDisplay(item.date)}</span>
+              </div>
+              <h4>${item.title}</h4>
+              <p>${item.summary}</p>
+              <div class="news-actions">
+                <button class="mini-btn" type="button" data-action="save-event" data-anime="${key}" data-id="${item.id}">캘린더에 추가</button>
+                <a class="ghost-link" href="${item.sourceUrl}" target="_blank" rel="noreferrer">공식 보기</a>
+                <a class="ghost-link" href="${item.socialUrl}" target="_blank" rel="noreferrer">SNS 확인</a>
+              </div>
+              <div class="source-tags">
+                <span class="source-badge">공식: ${item.sourceName}</span>
+                <span class="source-badge">SNS: ${item.socialName}</span>
+              </div>
+              <div class="source-note" style="margin-top: 10px; font-size: 0.84rem;">공식 공지로 기준을 잡고, SNS 검색으로 현장 반응과 추가 사진을 추합하는 방식이에요.</div>
+            `;
+            newsStack.appendChild(card);
+          });
+
+        dashboardGrid.appendChild(column);
+      });
+    }
+
+    function bindEvents() {
+      dashboardGrid.addEventListener("click", (event) => {
+        const button = event.target.closest('[data-action="save-event"]');
+        if (!button) return;
+        const animeKey = button.dataset.anime;
+        const itemId = button.dataset.id;
+        const item = animeNews[animeKey].find((entry) => entry.id === itemId);
+        if (!item) return;
+        saveCalendarEvent(animeKey, item);
+      });
+
+      document.getElementById("prevMonthBtn").addEventListener("click", () => {
+        currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1);
+        renderCalendar();
+      });
+
+      document.getElementById("nextMonthBtn").addEventListener("click", () => {
+        currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
+        renderCalendar();
+      });
+
+      document.getElementById("todayBtn").addEventListener("click", () => {
+        currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        selectedDate = formatDateLocal(now);
+        renderCalendar();
+      });
+
+      monthGrid.addEventListener("click", (event) => {
+        const button = event.target.closest(".day-cell");
+        if (!button || !button.dataset.date) return;
+        selectedDate = button.dataset.date;
+        renderCalendar();
+      });
+
+      scheduleList.addEventListener("click", (event) => {
+        const button = event.target.closest('[data-action="delete-event"]');
+        if (!button) return;
+        const targetId = button.dataset.id;
+        calendarEvents = calendarEvents.filter((item) => item.id !== targetId);
+        persistStorage(CALENDAR_STORAGE_KEY, calendarEvents);
+        renderCalendar();
+      });
+
+      cityPins.addEventListener("click", (event) => {
+        const pin = event.target.closest(".city-pin");
+        if (!pin) return;
+        selectedTravelCity = pin.dataset.city;
+        renderTravelMap();
+        renderTravelCity(selectedTravelCity);
+      });
+
+      cityPins.addEventListener("keydown", (event) => {
+        const pin = event.target.closest(".city-pin");
+        if (!pin) return;
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectedTravelCity = pin.dataset.city;
+          renderTravelMap();
+          renderTravelCity(selectedTravelCity);
+        }
+      });
+
+      placeList.addEventListener("click", (event) => {
+        const button = event.target.closest(".place-button");
+        if (!button) return;
+        selectedPlaceQuery = button.dataset.query;
+        renderTravelCity(selectedTravelCity);
+      });
+
+      travelForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const newEntry = {
+          id: "travel-user-" + Date.now(),
+          region: document.getElementById("regionInput").value,
+          title: document.getElementById("titleInput").value.trim(),
+          place: document.getElementById("placeInput").value.trim(),
+          tips: document.getElementById("tipsInput").value.trim(),
+          notes: document.getElementById("notesInput").value.trim(),
+          photoUrl: document.getElementById("photoInput").value.trim(),
+          sourceUrl: document.getElementById("sourceInput").value.trim()
+        };
+
+        if (!newEntry.title || !newEntry.place || !newEntry.tips || !newEntry.notes) {
+          return;
+        }
+
+        travelEntries.unshift(newEntry);
+        persistStorage(
+          TRAVEL_STORAGE_KEY,
+          travelEntries.filter((entry) => entry.id.startsWith("travel-user-"))
+        );
+        travelForm.reset();
+        document.getElementById("regionInput").value = newEntry.region;
+        renderTravelCity(selectedTravelCity);
+      });
+    }
+
+    function renderCalendar() {
+      const year = currentMonth.getFullYear();
+      const month = currentMonth.getMonth();
+      monthTitle.textContent = `${year}년 ${month + 1}월`;
+
+      const firstDay = new Date(year, month, 1);
+      const startWeekday = firstDay.getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+
+      monthGrid.innerHTML = "";
+      ["일", "월", "화", "수", "목", "금", "토"].forEach((day) => {
+        const label = document.createElement("div");
+        label.className = "weekday";
+        label.textContent = day;
+        monthGrid.appendChild(label);
+      });
+
+      const cells = [];
+
+      for (let i = startWeekday - 1; i >= 0; i--) {
+        const day = prevMonthDays - i;
+        const date = new Date(year, month - 1, day);
+        cells.push(createDayCell(date, true));
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        cells.push(createDayCell(date, false));
+      }
+
+      while (cells.length % 7 !== 0) {
+        const nextDay = cells.length - (startWeekday + daysInMonth) + 1;
+        const date = new Date(year, month + 1, nextDay);
+        cells.push(createDayCell(date, true));
+      }
+
+      cells.forEach((cell) => monthGrid.appendChild(cell));
+      renderSelectedDatePanel();
+    }
+
+    function createDayCell(dateObject, muted) {
+      const dateKey = formatDateLocal(dateObject);
+      const events = calendarEvents.filter((entry) => entry.date === dateKey);
+      const isToday = dateKey === formatDateLocal(now);
+      const isActive = dateKey === selectedDate;
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "day-cell";
+      if (muted) button.classList.add("muted");
+      if (isToday) button.classList.add("today");
+      if (isActive) button.classList.add("active");
+      button.dataset.date = dateKey;
+
+      const dots = events.slice(0, 4).map((eventItem) => {
+        const meta = animeMeta[eventItem.animeKey];
+        return `<span class="dot" style="background:${meta ? meta.color : "#d9897e"}"></span>`;
+      }).join("");
+
+      button.innerHTML = `
+        <span class="day-number">${dateObject.getDate()}</span>
+        <span class="soft-copy" style="font-size:0.76rem;">${events.length ? events.length + "개 일정" : ""}</span>
+        <span class="dot-row">${dots}</span>
+      `;
+      return button;
+    }
+
+    function renderSelectedDatePanel() {
+      const events = calendarEvents
+        .filter((entry) => entry.date === selectedDate)
+        .sort((a, b) => a.title.localeCompare(b.title, "ko"));
+
+      selectedDateTitle.textContent = `${formatDateDisplay(selectedDate)} 일정`;
+      selectedDateMeta.innerHTML = `
+        <span>총 ${events.length}개</span>
+        <span>이 페이지에 저장됨</span>
+      `;
+
+      if (!events.length) {
+        scheduleList.innerHTML = `<div class="empty-state">이 날짜에는 아직 담아둔 일정이 없어요.</div>`;
+        return;
+      }
+
+      scheduleList.innerHTML = "";
+      events.forEach((item) => {
+        const eventCard = document.createElement("article");
+        eventCard.className = "schedule-card";
+        eventCard.innerHTML = `
+          <h4>${item.title}</h4>
+          <div class="meta-line">
+            <span>${animeMeta[item.animeKey]?.label || item.animeKey}</span>
+            <span>${item.type}</span>
+          </div>
+          <p class="soft-copy">${item.summary}</p>
+          <a class="google-link" target="_blank" rel="noreferrer" href="${buildGoogleCalendarUrl(item)}">Google Calendar로 열기</a>
+          <div>
+            <button class="delete-btn" type="button" data-action="delete-event" data-id="${item.id}">일정 삭제</button>
+          </div>
+        `;
+        scheduleList.appendChild(eventCard);
+      });
+    }
+
+    function saveCalendarEvent(animeKey, item) {
+      const storageId = `${animeKey}-${item.id}`;
+      const existing = calendarEvents.find((entry) => entry.id === storageId);
+      if (!existing) {
+        calendarEvents.push({
+          id: storageId,
+          animeKey,
+          title: item.title,
+          date: item.date,
+          type: item.type,
+          summary: item.summary,
+          sourceUrl: item.sourceUrl
+        });
+        persistStorage(CALENDAR_STORAGE_KEY, calendarEvents);
+      }
+
+      selectedDate = item.date;
+      currentMonth = new Date(item.date + "T00:00:00");
+      renderCalendar();
+      window.open(buildGoogleCalendarUrl({
+        ...item,
+        animeKey
+      }), "_blank", "noopener,noreferrer");
+    }
+
+    function buildGoogleCalendarUrl(item) {
+      const start = item.date.replaceAll("-", "");
+      const endDate = new Date(item.date + "T00:00:00");
+      endDate.setDate(endDate.getDate() + 1);
+      const end = formatDateLocal(endDate).replaceAll("-", "");
+      const details = `${item.summary}\n\n작품: ${animeMeta[item.animeKey]?.label || ""}\n출처: ${item.sourceUrl}`;
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: item.title,
+        dates: `${start}/${end}`,
+        details,
+        location: item.sourceUrl
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function renderTravelMap() {
+      const groupedCities = Object.keys(cityMeta);
+      cityPins.innerHTML = "";
+
+      groupedCities.forEach((cityName) => {
+        const places = cityPlaceRecords[cityName] || [];
+        const meta = cityMeta[cityName];
+        const marker = document.createElement("button");
+        marker.type = "button";
+        marker.className = "city-pin" + (selectedTravelCity === cityName ? " active" : "");
+        marker.dataset.city = cityName;
+        marker.style.left = `${meta.left}%`;
+        marker.style.top = `${meta.top}%`;
+
+        const previewList = places.slice(0, 4).map((place) => `<li>${place.name}</li>`).join("");
+        marker.innerHTML = `
+          <span class="city-label">${cityName}</span>
+          <span class="hover-card">
+            <h4>${cityName} 장소 ${places.length}개</h4>
+            <ul>${previewList}</ul>
+          </span>
+        `;
+        cityPins.appendChild(marker);
+      });
+    }
+
+    function renderTravelCity(cityName) {
+      const meta = cityMeta[cityName];
+      const places = cityPlaceRecords[cityName] || [];
+
+      travelRegionTitle.textContent = cityName;
+      travelRegionIntro.textContent = meta?.intro || "이 도시의 장소 기록입니다.";
+      if (!places.some((place) => place.query === selectedPlaceQuery)) {
+        selectedPlaceQuery = places[0]?.query || cityName;
+      }
+      const selectedPlace = places.find((place) => place.query === selectedPlaceQuery) || places[0];
+
+      travelFeatureCard.innerHTML = `
+        <h4>${selectedPlace?.name || cityName}</h4>
+        <p class="soft-copy">${selectedPlace?.type || "장소 기록"} · ${meta?.feature || "대표 코스 정보가 아직 정리되지 않았어요."}</p>
+        <a class="google-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedPlaceQuery)}" target="_blank" rel="noreferrer">구글 지도에서 리뷰 보기</a>
+      `;
+
+      placeList.innerHTML = "";
+      places.forEach((place) => {
+        const placeButton = document.createElement("button");
+        placeButton.type = "button";
+        placeButton.className = "place-button" + (place.query === selectedPlaceQuery ? " active" : "");
+        placeButton.dataset.query = place.query;
+        placeButton.innerHTML = `
+          <span class="place-name">${place.name}</span>
+          <span class="soft-copy">${place.type}</span>
+        `;
+        placeList.appendChild(placeButton);
+      });
+
+      travelMapFrame.src = buildGoogleEmbedUrl(selectedPlaceQuery);
+
+      if (!selectedPlace) {
+        travelEntryList.innerHTML = `<div class="empty-state">아직 이 도시의 장소 기록이 없어요.</div>`;
+        return;
+      }
+
+      travelEntryList.innerHTML = "";
+      (selectedPlace.excerpts || []).forEach((entry) => {
+        const card = document.createElement("article");
+        card.className = "entry-card";
+        card.innerHTML = `
+          <h4>${selectedPlace.name} 메모</h4>
+          <div class="meta-line">
+            <span>${cityName}</span>
+            <span>${selectedPlace.type}</span>
+          </div>
+          <p class="soft-copy">${entry.memo}</p>
+          <a class="google-link" href="${entry.sourceUrl}" target="_blank" rel="noreferrer">블로그 원문 보기</a>
+        `;
+        travelEntryList.appendChild(card);
+      });
+
+      const manualEntries = travelEntries.filter((entry) => entry.place.includes(cityName) || entry.title.includes(cityName));
+      if (manualEntries.length) {
+        const divider = document.createElement("article");
+        divider.className = "entry-card";
+        divider.innerHTML = `<h4>내가 직접 추가한 메모</h4><p class="soft-copy">블로그 글과 별도로 이 페이지에서 저장한 개인 메모예요.</p>`;
+        travelEntryList.appendChild(divider);
+
+        manualEntries.forEach((entry) => {
+          const card = document.createElement("article");
+          card.className = "entry-card";
+          const photo = entry.photoUrl
+            ? `<img src="${entry.photoUrl}" alt="${entry.title}" style="margin: 12px 0 14px; border-radius: 18px; aspect-ratio: 16 / 10; object-fit: cover;">`
+            : "";
+          const source = entry.sourceUrl
+            ? `<a class="google-link" href="${entry.sourceUrl}" target="_blank" rel="noreferrer">원문 글 보기</a>`
+            : "";
+          card.innerHTML = `
+            <h4>${entry.title}</h4>
+            <div class="meta-line">
+              <span>${regionInfo[entry.region]?.label || entry.region}</span>
+              <span>${entry.place}</span>
+            </div>
+            ${photo}
+            <p class="soft-copy"><strong style="color:var(--ink);">추천 포인트</strong> ${entry.tips}</p>
+            <p class="soft-copy">${entry.notes}</p>
+            ${source}
+          `;
+          travelEntryList.appendChild(card);
+        });
+      }
+    }
+
+    function buildGoogleEmbedUrl(query) {
+      return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
+    }
+
+    function loadStorage(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function persistStorage(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function formatDateDisplay(input) {
+      const dateObject = new Date(input + "T00:00:00");
+      return new Intl.DateTimeFormat("ko-KR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      }).format(dateObject);
+    }
+
+    function formatDateLocal(dateObject) {
+      const year = dateObject.getFullYear();
+      const month = String(dateObject.getMonth() + 1).padStart(2, "0");
+      const day = String(dateObject.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+  </script>
+</body>
+</html>
